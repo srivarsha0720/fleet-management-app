@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini fleet management-login</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-container{
+            background: #ffffff;
+            padding: 24px 32px;
+            border-radius: 8px;
+            max-width: 360px;
+            box-shadow: 0 2px 8px rgba(0,0,0,1);
+        }
+        h1{
+            margin-top: 0;
+            text-align:center;
+            font-size: 22px;
+            margin-bottom: 16px;
+
+        }
+        .form-group{
+            margin-bottom: 16px;
+
+        }
+        label{
+            display: block;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        input[type="email"],
+         input[type="password"]{
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+         }
+         button{
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+         }
+         button:hover{
+            opacity:0.9;
+
+         }
+    </style>
+
+</head>
+<body>
+    <div class="login-container">
+        <h1>Admin Login</h1>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                type="email"
+                id="password"
+                placeholder="Enter password"
+                required
+                />
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <script>
+        const loginForm=
+        document.getElementById("loginForm");
+        loginForm.addEventListener("submit",function(event)){
+            event.preventDefault();
+         const emailInput=
+        document.getElementById("email").value.trim();
+             const passwordInput=
+        document.getElementById("password").value.trim();
+            const validEmail1="admin@gmail.com";
+            const validEmail2="admin@gmail.com" ;   
+            const validPassword="admin1234";
+            if(
+                (emailInput==validEmail1||emailInput==validEmail2)&&passwordInput===validPassword
+        ){
+            alert("Login success");
+            window.location.href="admin.html";
+
+        }else{
+            alert("wrong email or password");
+        }
+            };
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        boby{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+
+        }
+        .navbar{
+            background: #333;
+            padding: 10px;
+            color: #fff;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        select,button,input{padding: 6px;}
+        .layout{
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+
+        }
+        .sidebar{
+            background: #fff;
+            padding: 15px;
+            width: 250px;
+        }
+        .cards{
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .card{
+            background: white;
+            padding: 10px;
+            width: 200px;
+            border: 1px solid white;
+            border-radius: 6px;
+
+
+        }
+        .status{
+            font-weight: bold;
+            color: green;
+        }
+        .status.unavailable{
+            color: red;
+
+        }
+        .btn{
+            margin-top: 5px;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <b>Fleet Dashboard</b>
+        Category:
+        <select id="filterCategory">
+            <option>All</option>
+            <option>Auto</option>
+            <option>Car</option>
+            <option>Truck</option>
+            <option>Bus</option>
+        </select>
+        Availability:
+        <select id="filterAvailablility">
+            <option>All</option>
+            <option>Available</option>
+            <option>unavailable</option>
+            </select>
+            <button id="clearFilter">clear Filter</button>
+    </div>
+    <div class="layout">
+        <div class="sidebar">
+            <h3>Add Fleet</h3>
+            <input id="regNo" placeholder="regNo"><br><br>
+            <select id="Category">
+                <option value="">Select Category</option>
+                <option>Auto</option>
+                <option>car</option>
+                <option>bus</option>
+                <option>truck</option>
+
+
+            </select><br><br>
+            <input id="driverName" placeholder="driverName"><br><br>
+            <select id="Availability">
+                <option>Available</option>
+                <option>unavailable</option>
+            </select><br><br>
+            <button id="addFleet" class="btn">Add Fleet</button>
+        </div>
+        <div id="cards" class="cards"></div>
+    </div>
+    <script>
+        let vehicles=[];
+        const cards=document.getElementById("cards");
+        function render(){
+            cards.innerHTML="";
+            let filtered=Vehicles.filter(v =>
+                (filterCategory.value==="All"||v.category===filterCategory.value)&&(filterAvailability.value==="All"||(v.isAvailable?"Available":"Unavailable")===filterAvailability.value)
+            );
+            filtered,forEach(v =>{
+                let div =document.createElement("div");
+                div.className="card";
+                div.innerHTML=`
+                <p><b>`${v.regNo}`</b></p>
+                <p>Category:`${v.category}`</p>
+                <p>Driver:`${v.driver}`</p>
+                <p>Status:<span class="status `$
+                    {v.isAvailable?"":"unavailable"}`">$
+                    {v.isAvailable?"Available":"unavailable"}`</span></p>
+                    <button onclick="update Driver"(`${v.id}`)"
+                    class="btn">update driver</button>
+                    <button onclick="toggle(`${v.id}`)"
+                    class="btn">update driver</button>
+                    ;
+            cards.appendChild(div);        
+            });
+        }
+        function updateDriver(id){
+            let v=vehicles.find(x => x.id ===id);
+            let newName=prompt("enter the driver name:",v.driver);
+            if(newName && newName.trim()){
+                v.driver=newName.trim();render();}
+
+            }
+            function toggle(id){
+                let v=vehicles.find(x => x.id===id);
+              v.isAvailable=!v.isAvailable;
+              render();  
+            };
+        
+    </script>
+</body>
+</html>
